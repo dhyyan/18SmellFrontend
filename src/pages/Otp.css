@@ -1,0 +1,97 @@
+@import './Login.css';
+
+.highlight-email {
+  color: var(--gold-primary);
+  font-weight: 500;
+  display: inline-block;
+  border-bottom: 1px dashed var(--gold-border);
+}
+
+.auth-success-alert {
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  color: #34d399;
+  padding: 0.85rem 1.2rem;
+  font-size: 0.85rem;
+  margin-bottom: 2rem;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+}
+
+.otp-inputs-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.75rem;
+  margin: 1rem 0;
+  justify-content: center;
+}
+
+.otp-digit-input {
+  height: 4.2rem;
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--gold-border);
+  background: rgba(255, 255, 255, 0.02);
+  text-align: center;
+  font-size: 1.75rem;
+  font-weight: 500;
+  font-family: var(--font-sans);
+  color: var(--gold-light);
+  outline: none;
+  transition: var(--transition-smooth);
+}
+
+.otp-digit-input:focus {
+  background: rgba(212, 175, 55, 0.02);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-bottom: 1px solid var(--gold-primary);
+  box-shadow: 0 4px 15px var(--gold-glow);
+}
+
+.otp-resend-btn {
+  background: none;
+  border: none;
+  color: var(--gold-primary);
+  font-weight: 500;
+  font-size: inherit;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 0;
+  margin-left: 0.25rem;
+  text-decoration: underline;
+  transition: var(--transition-fast);
+}
+
+.otp-resend-btn:hover:not(:disabled) {
+  color: var(--gold-light);
+  text-shadow: 0 0 10px var(--gold-glow);
+}
+
+.otp-resend-btn:disabled {
+  color: var(--text-dark);
+  text-decoration: none;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.change-email-p {
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+}
+
+.auth-form-fallback {
+  margin: 2rem 0;
+  text-align: center;
+}
+
+/* Responsive adjustments */
+@media (max-width: 400px) {
+  .otp-inputs-grid {
+    gap: 0.4rem;
+  }
+  .otp-digit-input {
+    height: 3.5rem;
+    font-size: 1.5rem;
+  }
+}

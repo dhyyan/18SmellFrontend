@@ -1,0 +1,7 @@
+/* Reusing the core auth styles for consistency */
+@import './Login.css';
+
+/* Custom tweaks specifically for the signup page if needed */
+.auth-form {
+  gap: 1.5rem; /* Slightly tighter gap to fit three fields comfortably */
+}

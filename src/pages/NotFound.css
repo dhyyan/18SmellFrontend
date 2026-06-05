@@ -1,0 +1,38 @@
+.notfound-page-wrapper {
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 100px;
+}
+
+.notfound-subtitle {
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  color: var(--gold-primary);
+  font-weight: 700;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.notfound-title {
+  font-size: 3.5rem;
+  font-weight: 400;
+  margin: 0 0 1.5rem 0;
+}
+
+@media (max-width: 576px) {
+  .notfound-title {
+    font-size: 2.5rem;
+  }
+}
+
+.notfound-desc {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  max-width: 540px;
+  margin: 0 auto 2.5rem;
+}

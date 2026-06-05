@@ -1,0 +1,345 @@
+.profile-page-wrapper {
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  min-height: 100vh;
+  padding: 140px 0 80px;
+}
+
+.profile-header {
+  margin-bottom: 4rem;
+}
+
+.profile-subtitle {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  color: var(--gold-primary);
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.profile-title {
+  font-size: 3rem;
+  font-weight: 400;
+}
+
+.profile-grid-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+@media (max-width: 992px) {
+  .profile-grid-layout {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+/* Sidebar Styling */
+.profile-sidebar-panel {
+  background-color: rgba(255, 255, 255, 0.01);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 8px;
+  padding: 2rem;
+}
+
+.profile-nav-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.profile-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1rem 1.25rem;
+  border-radius: 4px;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border-left: 2px solid transparent;
+}
+
+.profile-nav-link:hover {
+  color: var(--gold-primary);
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.profile-nav-link.active {
+  color: var(--gold-primary);
+  background-color: rgba(212, 175, 55, 0.04);
+  border-left-color: var(--gold-primary);
+}
+
+.nav-icon {
+  opacity: 0.7;
+}
+
+.profile-nav-link.active .nav-icon {
+  opacity: 1;
+}
+
+.profile-logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1rem 1.25rem;
+  margin-top: 1.5rem;
+  border: none;
+  background: none;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  cursor: pointer;
+  text-align: left;
+  transition: color 0.3s ease;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 0;
+}
+
+.profile-logout-btn:hover {
+  color: var(--text-primary);
+}
+
+/* Right Content Viewport */
+.profile-content-viewport {
+  min-height: 400px;
+}
+
+.profile-section-panel {
+  background-color: rgba(255, 255, 255, 0.01);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 8px;
+  padding: 2.5rem;
+}
+
+.profile-section-title {
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding-bottom: 0.75rem;
+}
+
+/* Details Grid Display */
+.profile-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+@media (max-width: 576px) {
+  .profile-details-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.detail-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.detail-row.full-width {
+  grid-column: 1 / -1;
+}
+
+.detail-label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  color: var(--text-secondary);
+}
+
+.detail-value {
+  font-size: 1.05rem;
+  color: var(--text-primary);
+}
+
+.detail-value.block-address {
+  line-height: 1.6;
+}
+
+.detail-actions-row {
+  grid-column: 1 / -1;
+  margin-top: 1.5rem;
+}
+
+.edit-profile-btn {
+  background-color: transparent;
+  border: 1px solid var(--gold-primary);
+  color: var(--gold-primary);
+  border-radius: 25px;
+  padding: 0.75rem 2rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.edit-profile-btn:hover {
+  background-color: var(--gold-primary);
+  color: var(--bg-obsidian);
+  transform: translateY(-2px);
+}
+
+/* Orders History Cards */
+.orders-timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.order-history-card {
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  background-color: rgba(255, 255, 255, 0.005);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.order-card-header {
+  background-color: rgba(255, 255, 255, 0.015);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  padding: 1.25rem 2rem;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  align-items: center;
+}
+
+@media (max-width: 576px) {
+  .order-card-header {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1.25rem;
+  }
+  .order-card-header .text-right {
+    text-align: left !important;
+  }
+}
+
+.order-ref-label {
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  color: var(--text-secondary);
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.order-ref-val {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.order-status-badge {
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  padding: 0.35rem 0.85rem;
+  border-radius: 30px;
+  display: inline-block;
+}
+
+.order-status-badge.dispatched {
+  background-color: rgba(212, 175, 55, 0.12);
+  color: var(--gold-primary);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.order-status-badge.delivered {
+  background-color: rgba(46, 204, 113, 0.12);
+  color: #2ecc71;
+  border: 1px solid rgba(46, 204, 113, 0.3);
+}
+
+.order-card-body {
+  padding: 1.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+@media (max-width: 576px) {
+  .order-card-body {
+    padding: 1.5rem 1.25rem;
+  }
+}
+
+.order-card-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.order-item-desc {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.order-item-qty {
+  color: var(--gold-primary);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.order-item-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin: 0 0 0.15rem 0;
+}
+
+.order-item-volume {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+
+.order-item-price {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.order-card-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  padding: 1.25rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.005);
+}
+
+@media (max-width: 576px) {
+  .order-card-footer {
+    padding: 1.25rem;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+}
+
+.order-shipping-summary {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.order-grand-total {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  font-size: 0.85rem;
+}
+
+.order-grand-total .total-gold {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--gold-primary);
+}

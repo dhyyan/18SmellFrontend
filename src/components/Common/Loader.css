@@ -1,0 +1,79 @@
+.loader-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--bg-obsidian);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.loader-wrapper.fast-mode {
+  background-color: rgba(10, 10, 10, 0.88);
+  backdrop-filter: blur(15px);
+}
+
+.loader-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 300px;
+}
+
+.logo-animation-container {
+  width: 110px;
+  height: 110px;
+  margin-bottom: 1.5rem;
+  color: var(--gold-primary);
+}
+
+.loader-logo-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.loader-text-container {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.loader-brand-title {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: 0.15em;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.loader-brand-subtitle {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 0.75rem;
+  letter-spacing: 0.4em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+/* Minimal progress bar loader matching luxury design */
+.loader-progress-track {
+  width: 140px;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+
+.loader-progress-bar {
+  height: 100%;
+  background-color: var(--gold-primary);
+  border-radius: 2px;
+}

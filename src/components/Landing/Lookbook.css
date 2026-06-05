@@ -1,0 +1,124 @@
+.lookbook-section {
+  padding: 8rem 0;
+  background-color: var(--bg-obsidian);
+  text-align: center;
+  position: relative;
+}
+
+.lookbook-header {
+  margin-bottom: 4rem;
+}
+
+.lookbook-title {
+  font-size: 3.2rem;
+  color: var(--text-primary);
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  font-family: var(--font-sans);
+}
+
+/* 4-column Grid */
+.lookbook-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.lookbook-card {
+  position: relative;
+  height: 520px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  background-color: #17171a;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.02);
+  transition: border-color 0.4s ease;
+}
+
+/* Luxury frame border drawn on hover */
+.card-border-frame {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  right: 15px;
+  bottom: 15px;
+  border: 1px solid rgba(212, 175, 55, 0);
+  border-radius: 10px;
+  pointer-events: none;
+  z-index: 4;
+  transition: all 0.4s ease;
+}
+
+.lookbook-card:hover .card-border-frame {
+  border-color: rgba(212, 175, 55, 0.35);
+  box-shadow: inset 0 0 15px rgba(212, 175, 55, 0.05);
+}
+
+.lookbook-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.lookbook-card:hover .lookbook-img {
+  transform: scale(1.04);
+}
+
+/* Hover overlay & permanent overlay matching card 3 */
+.lookbook-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 3rem 1.5rem 1.8rem;
+  background: linear-gradient(to top, rgba(15, 15, 17, 0.95) 0%, rgba(15, 15, 17, 0.5) 60%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.4s ease;
+  z-index: 2;
+}
+
+.lookbook-card:hover .lookbook-overlay,
+.lookbook-overlay.always-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Badge inside overlay */
+.look-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--gold-primary);
+  margin-bottom: 0.5rem;
+}
+
+.look-title {
+  font-size: 1.25rem;
+  color: var(--text-primary);
+  font-weight: 400;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .lookbook-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .lookbook-card {
+    height: 480px;
+  }
+}
+
+@media (max-width: 550px) {
+  .lookbook-grid {
+    grid-template-columns: 1fr;
+  }
+}
