@@ -2,61 +2,19 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { productAPI } from '../../services/api';
 import { useCart } from '../../context/CartContext';
+import { useAuth } from '../../context/AuthContext';
+import { toast } from 'react-hot-toast';
 import luxuryPerfumeImg from '../../assets/luxury_perfume.png';
 import './ProductShowcase.css';
-
-// Premium mock products matching MongoDB schema, serving as fallback/demonstration
-const MOCK_PRODUCTS = [
-  {
-    _id: 'mock-1',
-    name: 'N°18 Oud Vénitien',
-    brand: 'Atelier 18',
-    smellType: 'WOODY',
-    volume: 100,
-    price: 185,
-    description: 'A hypnotic blend of dark Cambodian oud, Damask rose, and rich leather. An intense evening statement.',
-    imageUrl: luxuryPerfumeImg
-  },
-  {
-    _id: 'mock-2',
-    name: 'N°07 Bergamote Impériale',
-    brand: 'Atelier 18',
-    smellType: 'CITRUSY',
-    volume: 100,
-    price: 160,
-    description: 'Bright Calabrian bergamot infused with green vetiver and cold sea salt. A solar daytime scent.',
-    imageUrl: luxuryPerfumeImg
-  },
-  {
-    _id: 'mock-3',
-    name: 'N°23 Noir Cardamome',
-    brand: 'Atelier 18',
-    smellType: 'SPICE',
-    volume: 50,
-    price: 175,
-    description: 'Smoky black cardamom, cedarwood, and a whisper of sweet vanilla. Mysterious and intoxicating.',
-    imageUrl: luxuryPerfumeImg
-  },
-  {
-    _id: 'mock-4',
-    name: 'N°11 Rose de Solitude',
-    brand: 'Atelier 18',
-    smellType: 'FLORAL',
-    volume: 100,
-    price: 190,
-    description: 'An isolated, architectural rose absolute paired with wet earth, patchouli, and cold incense.',
-    imageUrl: luxuryPerfumeImg
-  }
-];
 
 const FILTERS = ['SHOW ALL', 'WOODY', 'FLORAL', 'SPICE', 'CITRUSY'];
 
 const ProductShowcase = () => {
   const navigate = useNavigate();
   const { addToCart } = useCart();
+  const { user } = useAuth();
   const [products, setProducts] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [isUsingFallback, setIsUsingFallback] = useState(false);
   const [activeFilter, setActiveFilter] = useState('SHOW ALL');
 
   useEffect(() => {
@@ -65,22 +23,19 @@ const ProductShowcase = () => {
         setIsLoading(true);
         const response = await productAPI.getAll();
         
-        if (response && response.success && response.data && response.data.length > 0) {
+        if (response && response.success && response.data) {
           const processed = response.data.map(p => ({
             ...p,
             smellType: (p.smellType || 'WOODY').toUpperCase(),
             imageUrl: p.imageUrl || luxuryPerfumeImg
           }));
           setProducts(processed);
-          setIsUsingFallback(false);
         } else {
-          setProducts(MOCK_PRODUCTS);
-          setIsUsingFallback(true);
+          setProducts([]);
         }
       } catch (err) {
-        console.warn('Backend connection failed. Using mock catalog fallback.', err);
-        setProducts(MOCK_PRODUCTS);
-        setIsUsingFallback(true);
+        console.warn('Backend connection failed.', err);
+        setProducts([]);
       } finally {
         setIsLoading(false);
       }
@@ -106,12 +61,6 @@ const ProductShowcase = () => {
           <h2 className="showcase-title">
             Best <span className="serif-italic-gold">Sellers</span>
           </h2>
-          {isUsingFallback && (
-            <div className="dev-notice">
-              <span className="notice-badge">Dev Mode</span>
-              <span className="notice-text">Displaying local curation catalog.</span>
-            </div>
-          )}
         </div>
 
         {/* Filter Pills */}
@@ -155,7 +104,12 @@ const ProductShowcase = () => {
                     <button 
                       onClick={(e) => {
                         e.stopPropagation();
-                        addToCart(product, 1, 100);
+                        if (!user) {
+                          toast.error('Please sign in to add items to your shopping bag.');
+                          navigate('/login');
+                        } else {
+                          addToCart(product, 1, 100);
+                        }
                       }}
                       className="quick-buy-btn"
                     >

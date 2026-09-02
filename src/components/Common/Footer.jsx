@@ -1,10 +1,11 @@
 import React from 'react';
+import { toast } from 'react-hot-toast';
 import './Footer.css';
 
 const Footer = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
-    alert('Thank you for subscribing to the 18Smell Newsletter.');
+    toast.success('Thank you for subscribing to the 18Smell Newsletter.');
   };
 
   return (

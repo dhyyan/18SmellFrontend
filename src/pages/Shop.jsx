@@ -2,9 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { productAPI } from '../services/api';
-import { CURATED_PRODUCTS } from '../data/products';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
+import { useAuth } from '../context/AuthContext';
+import { toast } from 'react-hot-toast';
 import luxuryPerfumeImg from '../assets/luxury_perfume.png';
 import './Shop.css';
 
@@ -20,6 +21,7 @@ const Shop = () => {
   const [sortOption, setSortOption] = useState('default');
   const navigate = useNavigate();
   const { addToCart } = useCart();
+  const { user } = useAuth();
 
   useEffect(() => {
     // Scroll to top on page load
@@ -30,22 +32,19 @@ const Shop = () => {
         setIsLoading(true);
         const response = await productAPI.getAll();
         
-        if (response && response.success && response.data && response.data.length > 0) {
+        if (response && response.success && response.data) {
           const processed = response.data.map(p => ({
             ...p,
             smellType: (p.smellType || 'WOODY').toUpperCase(),
             imageUrl: p.imageUrl || luxuryPerfumeImg
           }));
-          
-          // Pad database products with mock data to ensure pagination functions nicely in dev
-          const merged = [...processed, ...CURATED_PRODUCTS.filter(mp => !processed.some(p => p.name === mp.name))];
-          setProducts(merged);
+          setProducts(processed);
         } else {
-          setProducts(CURATED_PRODUCTS);
+          setProducts([]);
         }
       } catch (err) {
-        console.warn('Backend API connection failed, loading mock catalog catalog.', err);
-        setProducts(CURATED_PRODUCTS);
+        console.warn('Backend API connection failed.', err);
+        setProducts([]);
       } finally {
         setIsLoading(false);
       }
@@ -215,7 +214,12 @@ const Shop = () => {
                             <button 
                               onClick={(e) => {
                                 e.stopPropagation();
-                                addToCart(product, 1, product.volume);
+                                if (!user) {
+                                  toast.error('Please sign in to add items to your shopping bag.');
+                                  navigate('/login');
+                                } else {
+                                  addToCart(product, 1, product.volume);
+                                }
                               }}
                               className="shop-add-cart-btn"
                             >
@@ -224,7 +228,12 @@ const Shop = () => {
                             <button 
                               onClick={(e) => {
                                 e.stopPropagation();
-                                toggleWishlist(product);
+                                if (!user) {
+                                  toast.error('Please sign in to add items to your wishlist.');
+                                  navigate('/login');
+                                } else {
+                                  toggleWishlist(product);
+                                }
                               }}
                               className={`shop-wishlist-btn ${isInWishlist(product._id) ? 'active' : ''}`}
                               aria-label="Add to Wishlist"

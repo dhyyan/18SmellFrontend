@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
+import { toast } from 'react-hot-toast';
 import './Otp.css';
 
 const Otp = () => {
@@ -114,7 +115,7 @@ const Otp = () => {
       if (res.success) {
         setSuccessMessage(res.message || 'Verification code resent successfully.');
         if (res.otp) {
-          alert(`[DEV MODE] Simulated New OTP Code: ${res.otp}`);
+          toast(`[DEV MODE] Simulated New OTP Code: ${res.otp}`, { duration: 6000 });
         }
         setTimer(60); // Reset countdown timer
         setOtp(new Array(6).fill(''));

@@ -52,4 +52,22 @@ export const authAPI = {
   logout: () => apiClient.get('/auth/logout'),
 };
 
+export const cartAPI = {
+  get: () => apiClient.get('/cart'),
+  update: (items) => apiClient.post('/cart', { items }),
+  checkStock: () => apiClient.get('/cart/check-stock'),
+};
+
+export const wishlistAPI = {
+  get: () => apiClient.get('/wishlist'),
+  update: (products) => apiClient.post('/wishlist', { products }),
+};
+
+export const orderAPI = {
+  create: (data) => apiClient.post('/orders/create', data),
+  verifyPayment: (id, data) => apiClient.post(`/orders/verify-payment/${id}`, data),
+  list: () => apiClient.get('/orders/list'),
+  getById: (id) => apiClient.get(`/orders/${id}`),
+};
+
 export default apiClient;

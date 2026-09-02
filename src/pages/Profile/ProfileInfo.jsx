@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../../context/AuthContext';
+import { toast } from 'react-hot-toast';
 
 const ProfileInfo = () => {
   const { user } = useAuth();
@@ -58,7 +59,7 @@ const ProfileInfo = () => {
     localStorage.setItem('18smell_shipping_address', JSON.stringify(shippingAddress));
     
     setIsEditing(false);
-    alert('Profile information updated successfully.');
+    toast.success('Profile information updated successfully.');
   };
 
   return (

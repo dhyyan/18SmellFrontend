@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
+import { toast } from 'react-hot-toast';
 import './Signup.css';
 
 const Signup = () => {
@@ -23,7 +24,7 @@ const Signup = () => {
       const res = await register(name, email, password);
       if (res.success) {
         if (res.otp) {
-          alert(`[DEV MODE] Simulated OTP Code: ${res.otp}`);
+          toast(`[DEV MODE] Simulated OTP Code: ${res.otp}`, { duration: 6000 });
         }
         // Redirect to OTP verification page
         navigate('/otp');

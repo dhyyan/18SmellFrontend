@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { toast } from 'react-hot-toast';
 
 const ProfileChangePassword = () => {
   const [passwords, setPasswords] = useState({
@@ -15,16 +16,16 @@ const ProfileChangePassword = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!passwords.currentPassword || !passwords.newPassword || !passwords.confirmPassword) {
-      alert('Please fill out all password fields.');
+      toast.error('Please fill out all password fields.');
       return;
     }
     if (passwords.newPassword !== passwords.confirmPassword) {
-      alert('New passwords do not match. Please verify.');
+      toast.error('New passwords do not match. Please verify.');
       return;
     }
     
     // Simulating secure validation
-    alert('Security credentials updated. Your password has been successfully modified.');
+    toast.success('Security credentials updated. Your password has been successfully modified.');
     setPasswords({
       currentPassword: '',
       newPassword: '',

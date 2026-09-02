@@ -2,14 +2,28 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useWishlist } from '../context/WishlistContext';
 import { useCart } from '../context/CartContext';
+import { useAuth } from '../context/AuthContext';
+import { toast } from 'react-hot-toast';
 import { motion, AnimatePresence } from 'framer-motion';
 import Pagination from '../components/Common/Pagination';
 import './Wishlist.css';
 
 const Wishlist = () => {
-  const { wishlist, removeFromWishlist, clearWishlist } = useWishlist();
+  const { wishlist, fetchWishlist, removeFromWishlist, clearWishlist } = useWishlist();
   const { addToCart } = useCart();
   const navigate = useNavigate();
+  const { user, loading } = useAuth();
+
+  useEffect(() => {
+    if (!loading) {
+      if (!user) {
+        toast.error("Please sign in to access your wishlist.");
+        navigate('/login');
+      } else {
+        fetchWishlist();
+      }
+    }
+  }, [user, loading, navigate]);
 
   const [currentPage, setCurrentPage] = useState(1);
   const ITEMS_PER_PAGE = 4;
@@ -24,7 +38,7 @@ const Wishlist = () => {
 
   const handleAddToCart = (product) => {
     addToCart(product, 1, 100); // Default quantity 1, volume 100ml
-    alert(`${product.name} has been added to your shopping bag.`);
+    toast.success(`${product.name} has been added to your shopping bag.`);
   };
 
   const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;

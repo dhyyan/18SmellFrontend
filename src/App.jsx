@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { Toaster } from 'react-hot-toast';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Loader from './components/Common/Loader';
 import Navbar from './components/Common/Navbar';
@@ -23,6 +24,15 @@ import ProfileChangePassword from './pages/Profile/ProfileChangePassword';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
 import Otp from './pages/Otp';
+import AdminLayout from './pages/Admin/AdminLayout';
+import AdminLogin from './pages/Admin/AdminLogin';
+import ProductList from './pages/Admin/Products/ProductList';
+import ProductForm from './pages/Admin/Products/ProductForm';
+import CategoryList from './pages/Admin/Categories/CategoryList';
+import CategoryForm from './pages/Admin/Categories/CategoryForm';
+import UserList from './pages/Admin/Users/UserList';
+import OrderList from './pages/Admin/Orders/OrderList';
+import InvoiceList from './pages/Admin/Invoices/InvoiceList';
 import { CartProvider } from './context/CartContext';
 import { WishlistProvider } from './context/WishlistContext';
 import { AuthProvider } from './context/AuthContext';
@@ -91,6 +101,56 @@ const RouteTransitionLoader = ({ children }) => {
   );
 };
 
+const MainContent = () => {
+  const location = useLocation();
+  const isAdminRoute = location.pathname.startsWith('/admin');
+
+  if (isAdminRoute) {
+    return (
+      <Routes>
+        <Route path="/admin/login" element={<AdminLogin />} />
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route path="products" element={<ProductList />} />
+          <Route path="products/add" element={<ProductForm />} />
+          <Route path="products/edit/:id" element={<ProductForm />} />
+          <Route path="categories" element={<CategoryList />} />
+          <Route path="categories/add" element={<CategoryForm />} />
+          <Route path="categories/edit/:id" element={<CategoryForm />} />
+          <Route path="users" element={<UserList />} />
+          <Route path="orders" element={<OrderList />} />
+          <Route path="invoices" element={<InvoiceList />} />
+        </Route>
+      </Routes>
+    );
+  }
+
+  return (
+    <>
+      <Navbar />
+      <RouteTransitionLoader>
+        <Routes>
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/shop" element={<Shop />} />
+          <Route path="/product/:id" element={<ProductDetails />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route path="/checkout" element={<Checkout />} />
+          <Route path="/wishlist" element={<Wishlist />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
+          <Route path="/otp" element={<Otp />} />
+          <Route path="/profile" element={<ProfileLayout />}>
+            <Route index element={<ProfileInfo />} />
+            <Route path="orders" element={<ProfileOrders />} />
+            <Route path="change-password" element={<ProfileChangePassword />} />
+          </Route>
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </RouteTransitionLoader>
+      <Footer />
+    </>
+  );
+};
+
 function App() {
   const [isLoading, setIsLoading] = useState(true);
 
@@ -107,6 +167,7 @@ function App() {
       <WishlistProvider>
         <CartProvider>
           <Router>
+            <Toaster position="top-right" />
             {/* Animated Brand Loader Splash Screen */}
             <AnimatePresence mode="wait">
               {isLoading && <Loader key="loader" />}
@@ -120,31 +181,7 @@ function App() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
               >
-                {/* Header remains persistent across routes */}
-                <Navbar />
-
-                <RouteTransitionLoader>
-                  <Routes>
-                    <Route path="/" element={<LandingPage />} />
-                    <Route path="/shop" element={<Shop />} />
-                    <Route path="/product/:id" element={<ProductDetails />} />
-                    <Route path="/cart" element={<Cart />} />
-                    <Route path="/checkout" element={<Checkout />} />
-                    <Route path="/wishlist" element={<Wishlist />} />
-                    <Route path="/login" element={<Login />} />
-                    <Route path="/signup" element={<Signup />} />
-                    <Route path="/otp" element={<Otp />} />
-                    <Route path="/profile" element={<ProfileLayout />}>
-                      <Route index element={<ProfileInfo />} />
-                      <Route path="orders" element={<ProfileOrders />} />
-                      <Route path="change-password" element={<ProfileChangePassword />} />
-                    </Route>
-                    <Route path="*" element={<NotFound />} />
-                  </Routes>
-                </RouteTransitionLoader>
-
-                {/* Footer remains persistent across routes */}
-                <Footer />
+                <MainContent />
               </motion.div>
             )}
           </Router>

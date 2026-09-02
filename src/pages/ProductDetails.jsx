@@ -1,12 +1,22 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { CURATED_PRODUCTS } from '../data/products';
 import { productAPI } from '../services/api';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
+import { useAuth } from '../context/AuthContext';
+import { toast } from 'react-hot-toast';
 import luxuryPerfumeImg from '../assets/luxury_perfume.png';
 import './ProductDetails.css';
+
+const getImageUrl = (imagePath) => {
+  if (!imagePath) return luxuryPerfumeImg;
+  if (typeof imagePath !== 'string') return luxuryPerfumeImg;
+  if (imagePath.startsWith('http://') || imagePath.startsWith('https://') || imagePath.startsWith('data:')) {
+    return imagePath;
+  }
+  return `http://localhost:5000${imagePath.startsWith('/') ? '' : '/'}${imagePath}`;
+};
 
 const ProductDetails = () => {
   const { id } = useParams();
@@ -18,6 +28,7 @@ const ProductDetails = () => {
   const [isPageLoading, setIsPageLoading] = useState(true);
   const { addToCart } = useCart();
   const { toggleWishlist, isInWishlist } = useWishlist();
+  const { user } = useAuth();
 
   useEffect(() => {
     // Scroll to top on load
@@ -32,29 +43,19 @@ const ProductDetails = () => {
           setProduct({
             ...p,
             smellType: (p.smellType || 'WOODY').toUpperCase(),
-            imageUrl: p.imageUrl || luxuryPerfumeImg,
-            pyramid: p.pyramid || {
-              top: 'Citrus, Spices',
-              heart: 'Floral, Woods',
-              base: 'Amber, Musk'
-            },
-            concentration: p.concentration || 'Eau de Parfum (20% Concentration)',
-            story: p.story || `A custom composition created by Atelier 18.`
+            imageUrl: getImageUrl(p.imageUrl || p.image),
+            pyramid: p.pyramid || null,
+            concentration: p.concentration || 'Extrait de Parfum (High Concentration)',
+            story: p.about || p.story || `A custom composition created by Atelier 18.`
           });
           setSelectedVolume(p.volume || 100);
           setIsPageLoading(false);
           return;
         }
       } catch (err) {
-        console.warn('API getById failed, checking mock database...', err);
+        console.warn('API getById failed.', err);
       }
 
-      // Fallback to mock data
-      const found = CURATED_PRODUCTS.find(p => p._id === id);
-      if (found) {
-        setProduct(found);
-        setSelectedVolume(found.volume);
-      }
       setIsPageLoading(false);
     };
 
@@ -136,7 +137,9 @@ const ProductDetails = () => {
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           >
             {/* Title & Brand */}
-            <span className="details-brand-badge">{product.smellType} SCENT FAMILY</span>
+            <span className="details-brand-badge">
+              {product.brand ? product.brand.toUpperCase() : '18SMELL'} — {product.category?.name ? product.category.name.toUpperCase() : product.smellType}
+            </span>
             <h1 className="details-scent-name serif-title">{product.name.toUpperCase()}</h1>
             <span className="details-concentration-label">{product.concentration}</span>
 
@@ -146,65 +149,101 @@ const ProductDetails = () => {
             </div>
 
             {/* Scent story block */}
-            <p className="details-scent-story">
-              {product.story}
-            </p>
+            {product.story && (
+              <p className="details-scent-story" style={{ whiteSpace: 'pre-line' }}>
+                {product.story}
+              </p>
+            )}
 
             {/* Scent brief description */}
-            <p className="details-scent-description">
-              {product.description}
-            </p>
+            {product.description && (
+              <p className="details-scent-description" style={{ whiteSpace: 'pre-line', marginTop: '20px' }}>
+                {product.description}
+              </p>
+            )}
 
             {/* Volume Selection Pills */}
             <div className="details-option-widget">
-              <span className="widget-label">SELECT VOLUME</span>
+              <span className="widget-label">VOLUME AVAILABLE</span>
               <div className="volume-selection-row">
                 <button 
-                  onClick={() => setSelectedVolume(50)} 
-                  className={`volume-pill ${selectedVolume === 50 ? 'active' : ''}`}
+                  className="volume-pill active"
+                  style={{ cursor: 'default' }}
                 >
-                  50 ML
-                </button>
-                <button 
-                  onClick={() => setSelectedVolume(100)} 
-                  className={`volume-pill ${selectedVolume === 100 ? 'active' : ''}`}
-                >
-                  100 ML
+                  {product.volume || 100} ML
                 </button>
               </div>
             </div>
 
-            {/* Olfactory Pyramid Grid */}
-            <div className="olfactory-pyramid-widget">
-              <h3 className="widget-title">OLFACTORY PYRAMID</h3>
-              <div className="pyramid-notes-list">
-                <div className="pyramid-level-row">
-                  <span className="level-name">TOP NOTES</span>
-                  <span className="level-notes">{product.pyramid.top}</span>
-                </div>
-                <div className="pyramid-level-row">
-                  <span className="level-name">HEART NOTES</span>
-                  <span className="level-notes">{product.pyramid.heart}</span>
-                </div>
-                <div className="pyramid-level-row">
-                  <span className="level-name">BASE NOTES</span>
-                  <span className="level-notes">{product.pyramid.base}</span>
+            {/* Dynamic Stock Badge */}
+            <div className="details-stock-status" style={{ margin: '15px 0' }}>
+              {product.stock > 0 ? (
+                <span className="stock-badge in-stock" style={{ color: '#10b981', display: 'flex', alignItems: 'center', gap: '5px', fontSize: '0.9rem', fontWeight: '500' }}>
+                  <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#10b981', display: 'inline-block' }}></span>
+                  In Stock ({product.stock} available)
+                </span>
+              ) : (
+                <span className="stock-badge out-of-stock" style={{ color: '#ef4444', display: 'flex', alignItems: 'center', gap: '5px', fontSize: '0.9rem', fontWeight: '500' }}>
+                  <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#ef4444', display: 'inline-block' }}></span>
+                  Out of Stock
+                </span>
+              )}
+            </div>
+
+            {/* Olfactory Pyramid Grid (Render if pyramid data exists) */}
+            {product.pyramid && product.pyramid.top && (
+              <div className="olfactory-pyramid-widget">
+                <h3 className="widget-title">OLFACTORY PYRAMID</h3>
+                <div className="pyramid-notes-list">
+                  <div className="pyramid-level-row">
+                    <span className="level-name">TOP NOTES</span>
+                    <span className="level-notes">{product.pyramid.top}</span>
+                  </div>
+                  <div className="pyramid-level-row">
+                    <span className="level-name">HEART NOTES</span>
+                    <span className="level-notes">{product.pyramid.heart}</span>
+                  </div>
+                  <div className="pyramid-level-row">
+                    <span className="level-name">BASE NOTES</span>
+                    <span className="level-notes">{product.pyramid.base}</span>
+                  </div>
                 </div>
               </div>
-            </div>
+            )}
 
             {/* Actions: Quantities and Bag buttons */}
             <div className="details-actions-row">
               <div className="quantity-counter-box">
-                <button onClick={() => handleQuantityChange('dec')} className="counter-btn">-</button>
+                <button onClick={() => handleQuantityChange('dec')} className="counter-btn" disabled={product.stock <= 0}>-</button>
                 <span className="counter-value">{quantity}</span>
-                <button onClick={() => handleQuantityChange('inc')} className="counter-btn">+</button>
+                <button onClick={() => handleQuantityChange('inc')} className="counter-btn" disabled={product.stock <= 0}>+</button>
               </div>
 
-              <button onClick={() => addToCart(product, quantity, selectedVolume)} className="details-add-bag-btn">ADD TO BAG</button>
+              <button 
+                onClick={() => {
+                  if (!user) {
+                    toast.error('Please sign in to add items to your shopping bag.');
+                    navigate('/login');
+                  } else {
+                    addToCart(product, quantity, selectedVolume);
+                  }
+                }} 
+                className="details-add-bag-btn"
+                disabled={product.stock <= 0}
+                style={product.stock <= 0 ? { backgroundColor: '#374151', color: '#9ca3af', cursor: 'not-allowed' } : {}}
+              >
+                {product.stock > 0 ? 'ADD TO BAG' : 'OUT OF STOCK'}
+              </button>
 
               <button 
-                onClick={() => toggleWishlist(product)}
+                onClick={() => {
+                  if (!user) {
+                    toast.error('Please sign in to add items to your wishlist.');
+                    navigate('/login');
+                  } else {
+                    toggleWishlist(product);
+                  }
+                }}
                 className={`details-wishlist-btn ${isInWishlist(product._id) ? 'active' : ''}`}
               >
                 <svg 

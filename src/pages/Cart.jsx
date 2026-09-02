@@ -2,7 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useCart } from '../context/CartContext';
+import { useAuth } from '../context/AuthContext';
+import { toast } from 'react-hot-toast';
 import Pagination from '../components/Common/Pagination';
+import { cartAPI } from '../services/api';
 import './Cart.css';
 
 const Cart = () => {
@@ -14,6 +17,15 @@ const Cart = () => {
     clearCart, 
     getSubtotal 
   } = useCart();
+  const { user, loading } = useAuth();
+  const [isCheckingStock, setIsCheckingStock] = useState(false);
+
+  useEffect(() => {
+    if (!loading && !user) {
+      toast.error("Please sign in to access your shopping bag.");
+      navigate('/login');
+    }
+  }, [user, loading, navigate]);
 
   const [currentPage, setCurrentPage] = useState(1);
   const ITEMS_PER_PAGE = 3;
@@ -34,6 +46,28 @@ const Cart = () => {
     // Clears the entire cart and returns to shop catalog
     clearCart();
     navigate('/shop');
+  };
+
+  const handleCheckoutClick = async () => {
+    setIsCheckingStock(true);
+    try {
+      const response = await cartAPI.checkStock();
+      if (response.success && response.data) {
+        if (response.data.inStock) {
+          navigate('/checkout');
+        } else {
+          const outOfStockNames = response.data.outOfStockItems.map(item => item.name).join(', ');
+          toast.error(`Some items have insufficient stock: ${outOfStockNames}. Please adjust your quantity.`);
+        }
+      } else {
+        toast.error("Unable to verify stock at this moment. Please try again.");
+      }
+    } catch (err) {
+      console.error("Stock check error:", err);
+      toast.error(err.message || "Failed to check stock. Please try again.");
+    } finally {
+      setIsCheckingStock(false);
+    }
   };
 
   const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
@@ -177,8 +211,12 @@ const Cart = () => {
                   </p>
 
                   <div className="summary-actions-stack">
-                    <button onClick={() => navigate('/checkout')} className="checkout-btn">
-                      PROCEED TO SECURE CHECKOUT
+                    <button 
+                      onClick={handleCheckoutClick} 
+                      disabled={isCheckingStock}
+                      className="checkout-btn"
+                    >
+                      {isCheckingStock ? 'CHECKING AVAILABILITY...' : 'PROCEED TO SECURE CHECKOUT'}
                     </button>
                     
                     {/* Cancel Order Button */}
